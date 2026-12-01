@@ -28,7 +28,7 @@
     {#if !todo.done}
         <div>
             <a href="/todo/{todo.id}">{todo.text}</a>
-            <button onclick={()=>{todo.done = true}}>Done</button>
+            <input type="checkbox" bind:checked={todo.done}>
         </div>
     {/if}
 {/each}
