@@ -3,11 +3,7 @@
         id: number;
         text: string;
         done: boolean;
-    }[]>([
-        {id: 1, text: "Finish homework", done: true},
-        {id: 2, text: "Buy groceries", done: false},
-        {id: 3, text: "Do laundry", done: true}
-        ]);
+    }[]>([]);
 </script>
 
 <h1>Completed To-Do List</h1>
