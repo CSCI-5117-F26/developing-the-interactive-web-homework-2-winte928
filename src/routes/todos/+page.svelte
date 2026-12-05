@@ -1,36 +1,20 @@
 <script lang="ts">
+    const {data} = $props()
+    const {todos} = data;
+
     let text = $state("");
-    let id = $state(1);
-    let todos = $state<{
-        id: number;
-        text: string;
-        done: boolean;
-    }[]>([]);
 </script>
 
 <h1>To-Do List</h1>
 
 <input bind:value={text}>
-
-<button onclick={()=>{
-    if (text !== "") {
-        todos.unshift({
-            id: id,
-            text: text,
-            done: false
-        });
-        id++;
-        text = "";
-    }
-}}>Add</button>
+<button>Add</button>
 
 {#each todos as todo}
-    {#if !todo.done}
-        <div>
-            <a href="/todo/{todo.id}">{todo.text}</a>
-            <input type="checkbox" bind:checked={todo.done}>
-        </div>
-    {/if}
+    <div>
+        <input type="checkbox" checked={todo.done}>
+        <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+    </div>
 {/each}
 
 <a href="/done">Completed To-Dos</a>
