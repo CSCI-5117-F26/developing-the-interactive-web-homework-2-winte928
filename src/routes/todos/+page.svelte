@@ -1,4 +1,5 @@
 <script lang="ts">
+    import '#lib/assets/todolist.css';
     const {data} = $props()
     let {todos} = $derived(data);
 
@@ -28,7 +29,7 @@
 </form>
 
 {#each todos as todo}
-    <div>
+    <div class="todo">
         <input type="checkbox" checked={todo.done}
             onchange={()=>{complete_todo(todo)}}>
         <a href="/todo/{todo._id['$oid']}">{todo.text}</a>

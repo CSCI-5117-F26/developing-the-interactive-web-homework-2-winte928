@@ -1,0 +1,12 @@
+.todo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
