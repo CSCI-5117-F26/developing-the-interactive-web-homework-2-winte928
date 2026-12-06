@@ -1,16 +1,19 @@
 <script lang="ts">
     import '#lib/assets/todolist.css';
+    import Navigation from "#lib/components/navigation.svelte";
     const {data} = $props()
     let {todos} = $derived(data);
 </script>
 
-<h1>Completed To-Do List</h1>
+<Navigation />
 
-{#each todos as todo}
-    <div class="todo">
-        <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
-        <input type="checkbox" checked disabled>
-    </div>
-{/each}
+<main>
+    <h1>Completed To-Do List</h1>
 
-<a href="/todos">To-Dos</a>
+    {#each todos as todo}
+        <div class="todo">
+            <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+            <input type="checkbox" checked disabled>
+        </div>
+    {/each}
+</main>

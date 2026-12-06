@@ -1,4 +1,6 @@
 <script lang="ts">
+    import Navigation from "#lib/components/navigation.svelte";
+
     const {data} = $props()
     const {todo} = $derived(data);
 
@@ -27,6 +29,8 @@
     }
 </script>
 
+<Navigation />
+
 <main>
     <h1>To-Do Details</h1>
 
@@ -44,6 +48,4 @@
     <input type="checkbox" checked={todo.done}
         disabled={todo.done}
         onchange={()=>{complete_todo()}}>
-
-    <a href="/todos">To-Dos</a>
 </main>

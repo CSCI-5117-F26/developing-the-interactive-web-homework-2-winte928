@@ -1,8 +1,9 @@
 <script lang="ts">
     import '#lib/assets/todolist.css';
+    import Navigation from "#lib/components/navigation.svelte";
+
     const {data} = $props()
     let {todos} = $derived(data);
-
     let text = $state("");
 
     async function complete_todo(todo: (typeof todos)[number]) {
@@ -21,19 +22,21 @@
     }
 </script>
 
-<h1>To-Do List</h1>
+<Navigation />
 
-<form method="POST" action="?/add">
-    <input name="text" bind:value={text}>
-    <button type="submit">Add</button>
-</form>
+<main>
+    <h1>To-Do List</h1>
 
-{#each todos as todo}
-    <div class="todo">
-        <input type="checkbox" checked={todo.done}
-            onchange={()=>{complete_todo(todo)}}>
-        <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
-    </div>
-{/each}
+    <form method="POST" action="?/add">
+        <input name="text" bind:value={text}>
+        <button type="submit">Add</button>
+    </form>
 
-<a href="/done" data-sveltekit-preload-data="off">Completed To-Dos</a>
+    {#each todos as todo}
+        <div class="todo">
+            <input type="checkbox" checked={todo.done}
+                onchange={()=>{complete_todo(todo)}}>
+            <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+        </div>
+    {/each}
+</main>
