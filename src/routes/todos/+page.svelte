@@ -5,6 +5,7 @@
     let text = $state("");
 
     async function complete_todo(todo: (typeof todos)[number]) {
+        todo.done = true
         const response = await fetch("/api/todos/", {
             method: "PUT",
             "headers": {"content-type":"application/json"},
@@ -13,6 +14,8 @@
 
         if (response.ok) {
             todos = todos.filter(t => t._id['$oid'] !== todo._id['$oid']);
+        } else {
+            todo.done = false
         }
     }
 </script>
@@ -32,4 +35,4 @@
     </div>
 {/each}
 
-<a href="/done">Completed To-Dos</a>
+<a href="/done" data-sveltekit-preload-data="off">Completed To-Dos</a>

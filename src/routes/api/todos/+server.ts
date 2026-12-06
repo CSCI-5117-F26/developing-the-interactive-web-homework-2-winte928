@@ -9,10 +9,7 @@ export const PUT: RequestHandler = async({request}) => {
 
     const filter = {"_id":data._id};
 
-    const result = await todos.updateOne(
-        filter,
-        {$set: {done: true}}
-    );
+    const result = await todos.replaceOne(filter, data);
 
     return Response.json(result)
 }
