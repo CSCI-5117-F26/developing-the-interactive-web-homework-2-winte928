@@ -1,7 +1,16 @@
 <script lang="ts">
     import "../app.css";
     import { authClient } from "#lib/auth.client.js";
+    import { goto } from "$app/navigation";
+    import { resolve } from "$app/paths";
+
     const session = authClient.useSession();
+
+    $effect(() => {
+        if ($session.data) {
+            goto(resolve("/todos"))
+        }
+    });
 </script>
 
 <main>
@@ -16,7 +25,5 @@
         }}
     >Log In</button>
 
-    <!-- TEMP -->
-    <a href="/todos">View To-Dos</a>
 </main>
 
