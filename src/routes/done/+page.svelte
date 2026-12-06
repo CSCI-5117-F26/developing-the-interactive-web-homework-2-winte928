@@ -1,20 +1,15 @@
 <script lang="ts">
-    let todos = $state<{
-        id: number;
-        text: string;
-        done: boolean;
-    }[]>([]);
+    const {data} = $props()
+    let {todos} = $derived(data);
 </script>
 
 <h1>Completed To-Do List</h1>
 
 {#each todos as todo}
-    {#if todo.done}
-        <div>
-            <a href="/todo/{todo.id}">{todo.text}</a>
-            <input type="checkbox" checked disabled>
-        </div>
-    {/if}
+    <div>
+        <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+        <input type="checkbox" checked disabled>
+    </div>
 {/each}
 
 <a href="/todos">To-Dos</a>
