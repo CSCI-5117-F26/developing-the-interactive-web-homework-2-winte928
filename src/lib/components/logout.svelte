@@ -10,3 +10,13 @@
         goto(resolve("/"))
     }}
 ><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</button>
+
+<style>
+    button {
+        background-color: transparent;
+        color: #243447;
+        border: 1px solid #243447;
+        border-radius: 20px;
+        padding: 10px 20px;
+    }
+</style>

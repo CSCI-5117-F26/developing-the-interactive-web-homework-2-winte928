@@ -22,21 +22,22 @@
     }
 </script>
 
-<Navigation />
+<div class="page">
+    <Navigation />
+    <main>
+        <h1>To-Do List</h1>
 
-<main>
-    <h1>To-Do List</h1>
+        <form method="POST" action="?/add">
+            <input name="text" bind:value={text} placeholder="Add a new task...">
+            <button type="submit"><i class="fa-solid fa-plus"></i> Add</button>
+        </form>
 
-    <form method="POST" action="?/add">
-        <input name="text" bind:value={text}>
-        <button type="submit">Add</button>
-    </form>
-
-    {#each todos as todo}
-        <div class="todo">
-            <input type="checkbox" checked={todo.done}
-                onchange={()=>{complete_todo(todo)}}>
-            <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
-        </div>
-    {/each}
-</main>
+        {#each todos as todo}
+            <div class="todo">
+                <input type="checkbox" checked={todo.done}
+                    onchange={()=>{complete_todo(todo)}}>
+                <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+            </div>
+        {/each}
+    </main>
+</div>

@@ -12,3 +12,15 @@ body {
 button {
     cursor: pointer;
 }
+
+.page {
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
+}
+
+.page main {
+    flex: 1;
+    min-width: 0;
+    padding: 3rem;
+}

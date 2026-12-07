@@ -2,6 +2,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
     import "@fortawesome/fontawesome-free/css/all.min.css";
+    import "../app.css";
 
 	let { children }: LayoutProps = $props();
 </script>

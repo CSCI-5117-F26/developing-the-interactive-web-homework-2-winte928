@@ -2,11 +2,68 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 1rem;
+    border-bottom: 1px solid #dce2e8;
 }
 
 .todo a {
+    color: #243447;
+    text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
+}
+
+.page h1 {
+    font-size: 2rem;
+    margin: 0;
+    padding-bottom: 1.5rem;
+    color: #243447;
+}
+
+.page main p {
+    color: #737783;
+    margin-bottom: 2rem;
+}
+
+.page form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.page input[type="text"],
+.page input[name="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 15px;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.page form button {
+    background-color: #596eaf;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+}
+
+.page form button:hover {
+    background-color: #485c99;
+}
+
+.todo input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #596eaf;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo:hover {
+    background-color: #f3f5fa;
 }
