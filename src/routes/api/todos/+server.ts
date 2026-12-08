@@ -2,7 +2,6 @@ import type { RequestHandler } from './$types';
 import {db, EJSON} from '#lib/mongo.server.ts'
 import { getRequestEvent } from "$app/server";
 import { error } from '@sveltejs/kit';
-import { ObjectId } from 'mongodb';
 
 export const PUT: RequestHandler = async({request}) => {
     const event = getRequestEvent()
@@ -18,11 +17,11 @@ export const PUT: RequestHandler = async({request}) => {
 
     const filter = {"_id":data._id};
 
-    const result = await todos.replaceOne(filter, {
-        _id: data._id,
-        text: data.text,
-        done: data.done,
-        userId: user.id
+    const result = await todos.updateOne(filter, {
+        $set: {
+            text: data.text,
+            done: data.done
+        }
     });
 
     return Response.json(result)

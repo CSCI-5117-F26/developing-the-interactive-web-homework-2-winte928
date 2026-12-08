@@ -3,7 +3,7 @@
     import Navigation from "#lib/components/navigation.svelte";
 
     const {data} = $props()
-    let {todos} = $derived(data);
+    let {todos, categories} = $derived(data);
     let text = $state("");
 
     async function complete_todo(todo: (typeof todos)[number]) {
@@ -23,7 +23,7 @@
 </script>
 
 <div class="page">
-    <Navigation />
+    <Navigation {categories}/>
     <main>
         <h1>To-Do List</h1>
 
@@ -36,7 +36,7 @@
             <div class="todo">
                 <input type="checkbox" checked={todo.done}
                     onchange={()=>{complete_todo(todo)}}>
-                <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+                <a href="/todo/{todo._id['$oid']}?from=/todos">{todo.text}</a>
             </div>
         {/each}
     </main>

@@ -1,8 +1,25 @@
 <script lang="ts">
     import Navigation from "#lib/components/navigation.svelte";
+    import { page } from "$app/state";
 
     const {data} = $props()
-    const {todo} = $derived(data);
+    const {todo, categories} = $derived(data);
+
+    const category = $derived(categories.find(category =>
+        category._id['$oid'] === todo.categoryId?.['$oid']
+    ));
+
+    const from = $derived(page.url.searchParams.get("from"));
+
+    const back = $derived.by(() => {
+        if (from === "/done") {
+            return "/done";
+        }
+        if (category && from === `/todos/${category._id['$oid']}`) {
+            return from;
+        }
+        return "/todos";
+    });
 
     let editing_text = $state(false)
     let text = $state("")
@@ -30,9 +47,20 @@
 </script>
 
 <div class="page">
-    <Navigation />
+    <Navigation {categories}/>
 
     <main>
+        <a class="back" href={back}>
+            <i class="fa-solid fa-arrow-left"></i>
+            {#if back === "/todos"}
+                Back to To-Do List
+            {:else if back === "/done"}
+                Back to Completed Tasks
+            {:else}
+                Back to {category?.name}
+            {/if}
+        </a>
+
         <h1>To-Do Details</h1>
 
         {#if !editing_text}

@@ -25,5 +25,9 @@ export const load: PageServerLoad = async ({params}) => {
         error(404, "To-do not found");
     }
 
-    return {todo:EJSON.serialize(todo)}
+    const categories = await db.collection("categories").find({
+        userId: user.id
+    }).sort({name: 1})
+
+    return {todo:EJSON.serialize(todo), categories:(await categories.toArray()).map(category => EJSON.serialize(category))}
 };

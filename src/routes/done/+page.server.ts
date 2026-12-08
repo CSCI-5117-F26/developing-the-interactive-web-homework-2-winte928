@@ -15,5 +15,9 @@ export const load: PageServerLoad = async ({ }) => {
         userId: user.id
     }).sort({_id: -1})
 
-    return {todos:(await todos.toArray()).map(todo => EJSON.serialize(todo))}
+    const categories = await db.collection("categories").find({
+        userId: user.id
+    }).sort({name: 1})
+
+    return {todos:(await todos.toArray()).map(todo => EJSON.serialize(todo)), categories:(await categories.toArray()).map(category => EJSON.serialize(category))}
 };

@@ -16,7 +16,12 @@ export const load: PageServerLoad = async ({ }) => {
         userId: user.id
     }).sort({_id: -1})
 
-    return {todos:(await todos.toArray()).map(todo => EJSON.serialize(todo))}
+    const categories = await db.collection("categories").find({
+        userId: user.id
+    }).sort({name: 1})
+
+    return {todos:(await todos.toArray()).map(todo => EJSON.serialize(todo)),
+        categories:(await categories.toArray()).map(category => EJSON.serialize(category))}
 };
 
 export const actions: Actions = {
@@ -52,6 +57,24 @@ export const actions: Actions = {
                 {_id: new ObjectId(id), userId: user.id},
                 {$set: {done: true}}
             );
+        }
+    },
+
+    create_category: async ({request}) => {
+        const event = getRequestEvent()
+        const user = event.locals.user;
+        if (!user) {
+            redirect(303, "/");
+        }
+
+        const data = await request.formData();
+        const name = data.get("name");
+
+        if (typeof name === "string" && name.trim() !== "") {
+            await db.collection("categories").insertOne({
+                name: name.trim(),
+                userId: user.id
+            });
         }
     }
 };

@@ -1,11 +1,24 @@
 <script lang="ts">
     import Logout from "#lib/components/logout.svelte";
+    let {categories = []} = $props();
 </script>
 
 <nav>
     <h2>DayFlow</h2>
     <a href="/todos"><i class="fa-regular fa-clipboard"></i> To-Do List</a>
     <a href="/done" data-sveltekit-preload-data="off"><i class="fa-solid fa-check"></i> Completed Tasks</a>
+
+    <h3>Folders</h3>
+    <form method="POST" action="/todos?/create_category">
+        <input name="name" placeholder="New folder...">
+        <button type="submit"><i class="fa-solid fa-plus"></i></button>
+    </form>
+    {#each categories as category}
+        <a href="/todos/{category._id['$oid']}">
+            <i class="fa-regular fa-folder"></i> {category.name}
+        </a>
+    {/each}
+
     <footer>
         <Logout />
     </footer>
