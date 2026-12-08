@@ -19,4 +19,9 @@
         border-radius: 20px;
         padding: 10px 20px;
     }
+
+    button:hover {
+        color: #90a1cc;
+        border: 1px solid #90a1cc
+    }
 </style>

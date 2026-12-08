@@ -29,23 +29,86 @@
     }
 </script>
 
-<Navigation />
+<div class="page">
+    <Navigation />
 
-<main>
-    <h1>To-Do Details</h1>
+    <main>
+        <h1>To-Do Details</h1>
 
-    {#if !editing_text}
-        <p>{todo.text}</p>
-        <button onclick={()=>{
-            text = todo.text
-            editing_text = true
-        }}>Edit</button>
-    {:else}
-        <textarea bind:value={text}></textarea>
-        <button onclick={()=>{edit_text()}}>Save</button>
-    {/if}
+        {#if !editing_text}
+            <p>{todo.text}</p>
+            <button onclick={()=>{
+                text = todo.text
+                editing_text = true
+            }}><i class="fa-solid fa-pen-to-square"></i>Edit</button>
+        {:else}
+            <textarea bind:value={text}></textarea>
+            <button onclick={()=>{edit_text()}}><i class="fa-solid fa-check"></i>Save</button>
+        {/if}
+        <label>
+            <input type="checkbox" checked={todo.done}
+                disabled={todo.done}
+                onchange={()=>{complete_todo()}}>
+            Mark as completed
+        </label>
+    </main>
+</div>
 
-    <input type="checkbox" checked={todo.done}
-        disabled={todo.done}
-        onchange={()=>{complete_todo()}}>
-</main>
+<style>
+    h1 {
+        font-size: 2rem;
+        margin: 0;
+        color: #243447;
+    }
+
+    p, textarea {
+        display: block;
+        width: 100%;
+        min-height: 150px;
+        background-color: #f3f5fa;
+        border: 1px solid #dce2e8;
+        border-radius: 8px;
+        padding: 1rem;
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.5;
+        margin: 1rem 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button {
+        background-color: #596eaf;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 15px;
+        font-size: 1rem;
+    }
+
+    button:hover {
+        background-color: #485c99;
+    }
+
+    button i {
+        margin-right: 5px;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 2rem;
+    }
+
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        accent-color: #596eaf;
+    }
+</style>

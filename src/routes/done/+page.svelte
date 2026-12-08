@@ -5,15 +5,28 @@
     let {todos} = $derived(data);
 </script>
 
-<Navigation />
+<div class="page">
+    <Navigation />
 
-<main>
-    <h1>Completed To-Do List</h1>
+    <main>
+        <h1>Completed To-Do List</h1>
 
-    {#each todos as todo}
-        <div class="todo">
-            <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
-            <input type="checkbox" checked disabled>
-        </div>
-    {/each}
-</main>
+        {#each todos as todo}
+            <div class="todo">
+                <a href="/todo/{todo._id['$oid']}">{todo.text}</a>
+                <input type="checkbox" checked disabled>
+            </div>
+        {/each}
+    </main>
+</div>
+
+<style>
+    .todo a {
+        text-decoration: line-through;
+        color: #737783;
+    }
+
+    .todo input[type="checkbox"] {
+        cursor: default;
+    }
+</style>

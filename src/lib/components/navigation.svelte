@@ -4,8 +4,8 @@
 
 <nav>
     <h2>DayFlow</h2>
-    <a href="/todos"><i class="fa-solid fa-list-ul"></i> To-Dos</a>
-    <a href="/done" data-sveltekit-preload-data="off"><i class="fa-solid fa-list-check"></i> Completed To-Dos</a>
+    <a href="/todos"><i class="fa-regular fa-clipboard"></i> To-Do List</a>
+    <a href="/done" data-sveltekit-preload-data="off"><i class="fa-solid fa-check"></i> Completed Tasks</a>
     <footer>
         <Logout />
     </footer>
@@ -47,5 +47,9 @@
         margin-top: auto;
         margin-left: 1rem;
         padding-bottom: 0.5rem;
+    }
+
+    a i {
+        margin-right: 10px;
     }
 </style>
