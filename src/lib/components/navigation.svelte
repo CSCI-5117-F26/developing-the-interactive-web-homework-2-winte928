@@ -14,9 +14,15 @@
         <button type="submit"><i class="fa-solid fa-plus"></i></button>
     </form>
     {#each categories as category}
-        <a href="/todos/{category._id['$oid']}">
-            <i class="fa-regular fa-folder"></i> {category.name}
-        </a>
+        <div class="folder">
+            <a href="/todos/{category._id['$oid']}">
+                <i class="fa-regular fa-folder"></i> {category.name}
+            </a>
+            <form method="POST" action="/todos?/delete_category">
+                <input type="hidden" name="id" value={category._id['$oid']}>
+                <button type="submit" class="delete" aria-label="Delete folder"><i class="fa-regular fa-trash-can"></i></button>
+            </form>
+        </div>
     {/each}
 
     <footer>
@@ -72,5 +78,30 @@
         border: 1px solid transparent;
         border-radius: 8px;
         font-size: 0.9rem;
+    }
+
+    .folder {
+        display: flex;
+        align-items: center;
+    }
+
+    .folder a {
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .folder form {
+        margin: 0;
+    }
+
+    .delete {
+        background-color: transparent;
+        color: #737783;
+        padding: 8px;
+    }
+
+    .delete:hover {
+        background-color: #b8c2e1;
+        color: #b91c1c;
     }
 </style>

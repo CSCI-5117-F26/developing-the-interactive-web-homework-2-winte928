@@ -76,5 +76,24 @@ export const actions: Actions = {
                 userId: user.id
             });
         }
+    },
+
+    delete_category: async ({request}) => {
+        const event = getRequestEvent()
+        const user = event.locals.user;
+        if (!user) {
+            redirect(303, "/");
+        }
+    
+        const data = await request.formData();
+        const id = data.get("id");
+    
+        if (typeof id === "string" && ObjectId.isValid(id)) {
+            await db.collection("categories").deleteOne({
+                _id: new ObjectId(id),
+                userId: user.id
+            });
+        }
+        redirect(303, "/todos");
     }
 };
