@@ -79,6 +79,19 @@
             <textarea bind:value={text}></textarea>
             <button onclick={()=>{edit_text()}}><i class="fa-solid fa-check"></i>Save</button>
         {/if}
+        <form method="POST" action="?/change_category&from={back}">
+            <label for="category">Folder:</label>
+            <select id="category" name="categoryId"
+                value={category?._id['$oid'] || ""}>
+                <option value="">No folder</option>
+                {#each categories as category}
+                    <option value={category._id['$oid']}>
+                        {category.name}
+                    </option>
+                {/each}
+            </select>
+            <button type="submit">Save</button>
+        </form>
         <label>
             <input type="checkbox" checked={todo.done}
                 disabled={todo.done}
@@ -159,5 +172,25 @@
     .back:hover {
         color: #485c99;
         text-decoration: underline;
+    }
+
+    form {
+        display: flex;
+        align-items: center;
+        margin-top: 2rem;
+    }
+
+    form label {
+        margin: 0;
+    }
+
+    select {
+        padding: 8px 12px;
+        border: 1px solid #dce2e8;
+        border-radius: 8px;
+        color: #243447;
+        font-size: 1rem;
+        min-width: 200px;
+        cursor: pointer;
     }
 </style>
