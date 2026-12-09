@@ -65,4 +65,12 @@
     a i {
         margin-right: 10px;
     }
+
+    input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
 </style>

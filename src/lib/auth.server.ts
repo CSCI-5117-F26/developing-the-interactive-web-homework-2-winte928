@@ -4,6 +4,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { getRequestEvent } from "$app/server";
 import { CLIENT_ID, CLIENT_SECRET } from "$app/env/private";
+import { username } from "better-auth/plugins";
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -16,7 +17,7 @@ export const auth = betterAuth({
     },
   },
 
-  plugins: [sveltekitCookies(getRequestEvent)],
+  plugins: [username(), sveltekitCookies(getRequestEvent)],
 
   emailAndPassword: { 
     enabled: true, 

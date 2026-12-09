@@ -139,4 +139,19 @@
         flex-shrink: 0;
         accent-color: #596eaf;
     }
+
+    .back {
+        margin-bottom: 1rem;
+        gap: 7px;
+        display: inline-flex;
+        align-items: center;
+        color: #596eaf;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .back:hover {
+        color: #485c99;
+        text-decoration: underline;
+    }
 </style>
