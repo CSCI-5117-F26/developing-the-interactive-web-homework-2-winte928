@@ -28,6 +28,8 @@
     <main>
         <h1>{category.name}</h1>
 
+        <a class="completed" href="/done/{category._id['$oid']}" data-sveltekit-preload-data="off"><i class="fa-solid fa-circle-check"></i>View Completed Tasks</a>
+
         <form method="POST" action="?/add">
             <input name="text" bind:value={text} placeholder="Add a new task...">
             <button type="submit"><i class="fa-solid fa-plus"></i> Add</button>

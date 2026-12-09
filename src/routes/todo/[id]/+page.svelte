@@ -11,11 +11,15 @@
 
     const from = $derived(page.url.searchParams.get("from"));
 
+    const back_category = $derived(categories.find(category =>
+        from === `/todos/${category._id['$oid']}` ||
+        from === `/done/${category._id['$oid']}`
+    ));
     const back = $derived.by(() => {
         if (from === "/done") {
             return "/done";
         }
-        if (category && from === `/todos/${category._id['$oid']}`) {
+        if (back_category && from) {
             return from;
         }
         return "/todos";
@@ -54,10 +58,10 @@
             <i class="fa-solid fa-arrow-left"></i>
             {#if back === "/todos"}
                 Back to To-Do List
-            {:else if back === "/done"}
-                Back to Completed Tasks
+            {:else if back.startsWith("/done")}
+                Back to {back_category?.name} Completed Tasks
             {:else}
-                Back to {category?.name}
+                Back to {back_category?.name}
             {/if}
         </a>
 
@@ -65,10 +69,12 @@
 
         {#if !editing_text}
             <p>{todo.text}</p>
-            <button onclick={()=>{
-                text = todo.text
-                editing_text = true
-            }}><i class="fa-solid fa-pen-to-square"></i>Edit</button>
+            {#if !todo.done}
+                <button onclick={()=>{
+                    text = todo.text
+                    editing_text = true
+                }}><i class="fa-solid fa-pen-to-square"></i>Edit</button>
+            {/if}
         {:else}
             <textarea bind:value={text}></textarea>
             <button onclick={()=>{edit_text()}}><i class="fa-solid fa-check"></i>Save</button>
